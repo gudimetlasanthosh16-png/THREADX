@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Successful | Threadx{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 120px 0; text-align: center;">
+    <div
+        style="background: white; padding: 60px 40px; border-radius: 20px; box-shadow: var(--shadow); max-width: 600px; margin: 0 auto;">
+        <div
+            style="width: 80px; height: 80px; background: rgba(29, 185, 84, 0.1); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 2.5rem;">
+            <i class="fa-solid fa-check-circle"></i>
+        </div>
+
+        <h1 style="margin-bottom: 10px;">Booking Successful!</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 40px;">Your sustainable journey has officially begun.
+            We’re preparing your order with care.</p>
+
+        <div
+            style="background: #f9f9f9; padding: 25px; border-radius: 12px; margin-bottom: 40px; text-align: left; display: grid; gap: 15px;">
+            <div style="display: flex; justify-content: space-between;">
+                <span style="font-weight: 600;">Order ID:</span>
+                <span id="order-id" style="color: var(--text-primary);">#TX-764920</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span style="font-weight: 600;">Estimated Delivery:</span>
+                <span style="color: var(--primary); font-weight: 700;">2-3 Business Days</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span style="font-weight: 600;">Tokens Earned:</span>
+                <span id="earned-tokens" style="color: #f1c40f; font-weight: 700;"><i class="fa-solid fa-coins"></i> 10
+                    Tokens</span>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <a href="/user_dashboard" class="btn btn-primary" style="padding: 15px; font-size: 1.1rem;">Go to
+                Dashboard</a>
+            <a href="/shop" class="btn btn-outline" style="padding: 15px; font-size: 1.1rem;">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple script to generate a random order ID and clear the cart on success
+    document.addEventListener('DOMContentLoaded', () => {
+        const orderIdDisplay = document.getElementById('order-id');
+        const randomId = `#TX-${Math.floor(100000 + Math.random() * 900000)}`;
+        if (orderIdDisplay) orderIdDisplay.innerText = randomId;
+
+        // Clear cart
+        localStorage.removeItem('threadx_cart');
+
+        // Trigger a custom event to update the cart count in navbar
+        const event = new Event('cartUpdated');
+        document.dispatchEvent(event);
+    });
+</script>
+{% endblock %}

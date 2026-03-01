@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | Threadx{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 120px 0;">
+    <h1 style="margin-bottom: 40px;">Finalize Booking</h1>
+
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px;">
+        <!-- Left: Order Summary -->
+        <div
+            style="background: #f9f9f9; padding: 30px; border-radius: 12px; height: fit-content; position: sticky; top: 120px;">
+            <h3 style="margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 15px;">Your Order</h3>
+
+            <div id="checkout-summary-container" style="margin-bottom: 20px;">
+                <!-- Product summary will be injected here if it was a Buy Now or just show "Your Standard Cart" -->
+                <p style="color: var(--text-secondary);">Items from your cart</p>
+            </div>
+
+            <div
+                style="display: flex; justify-content: space-between; border-top: 1px solid #ddd; padding-top: 15px; font-weight: 800; font-size: 1.2rem;">
+                <span>Total Amount</span>
+                <span id="cart-total-display">$0.00</span>
+            </div>
+
+            <div
+                style="margin-top: 30px; background: white; padding: 15px; border-radius: 8px; border: 1px solid #eee;">
+                <p style="font-size: 0.9rem; font-weight: 600; color: var(--primary);"><i class="fa-solid fa-leaf"></i>
+                    Eco-Grade: A</p>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Minimal carbon footprint for this delivery.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right: Address and Details Form -->
+        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: var(--shadow);">
+            <form id="checkout-form">
+                <h3 style="margin-bottom: 25px;">Shipping Information</h3>
+
+                <div class="form-group">
+                    <label for="full-name">Full Name *</label>
+                    <input type="text" id="full-name" placeholder="John Doe" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="9876543210" pattern="[0-9]{10,}"
+                            title="Phone number should be numeric and at least 10 digits" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Delivery Address *</label>
+                    <textarea id="address" rows="3" placeholder="123 Eco Street, Green City" minlength="10"
+                        required></textarea>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 20px;">
+                    <input type="checkbox" id="return-opt" style="width: auto;">
+                    <label for="return-opt" style="margin-bottom: 0;">Opt-in for Smart Return System (Get 10 Token
+                        Bonus)</label>
+                </div>
+
+                <h3 style="margin-top: 40px; margin-bottom: 25px;">Payment Details</h3>
+                <div class="form-group">
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method">
+                        <option value="cod">Cash on Delivery</option>
+                        <option value="card">Credit / Debit Card</option>
+                        <option value="upi">UPI / Digital Wallet</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="booking-btn" class="btn btn-primary"
+                    style="width: 100%; padding: 18px; font-size: 1.15rem; margin-top: 30px;">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple script to inject cart total into checkout page
+    document.addEventListener('DOMContentLoaded', () => {
+        const cart = JSON.parse(localStorage.getItem('threadx_cart')) || [];
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        document.getElementById('cart-total-display').innerText = `$${total.toFixed(2)}`;
+
+        const summaryContainer = document.getElementById('checkout-summary-container');
+        if (cart.length > 0) {
+            summaryContainer.innerHTML = cart.map(item => `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem;">
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop | Threadx Sustainable Fashion Collection{% endblock %}
+
+{% block extra_css %}
+<style>
+    .shop-header {
+        padding: 160px 0 100px;
+        text-align: center;
+        background: var(--bg-main);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .shop-header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 900;
+        letter-spacing: -3px;
+        margin-bottom: 15px;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-bottom: 120px;
+        margin-top: 40px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 0;
+        overflow: hidden;
+        transition: var(--transition-luxury);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-image {
+        aspect-ratio: 3/4;
+        height: auto;
+        overflow: hidden;
+        position: relative;
+        background: #fdfdfd;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .product-card:hover .product-image img {
+        transform: scale(1.08);
+    }
+
+    .product-info {
+        padding: 20px 0;
+        flex-grow: 1;
+    }
+
+    .product-cat {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--primary);
+        font-weight: 800;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .product-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: var(--secondary);
+    }
+
+    .product-price {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .eco-label {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--secondary);
+        color: white;
+        padding: 4px 10px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        z-index: 2;
+    }
+
+    .shop-filters {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 80px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 10px 25px;
+        border-radius: 100px;
+        background: white;
+        border: 1px solid var(--border);
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: var(--transition-luxury);
+        cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+        background: var(--secondary);
+        color: white;
+        border-color: var(--secondary);
+    }
+
+    @media (max-width: 1200px) {
+        .product-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .product-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .shop-filters {
+            justify-content: flex-start;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .product-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<header class="shop-header">
+    <div class="container reveal">
+        <span
+            style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 4px; color: var(--primary); font-weight: 700;">Curated
+            Selection</span>
+        <h1>The <span class="highlight">Collection.</span></h1>
+        <p
+            style="font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; color: var(--text-muted);">
+            Crafted for longevity. Built for the future.</p>
+    </div>
+</header>
+
+<div class="container">
+    <div class="shop-filters reveal delay-1">
+        <button class="filter-btn active">All Pieces</button>
+        <button class="filter-btn">Hemp Blends</button>
+        <button class="filter-btn">Recycled Wool</button>
+        <button class="filter-btn">Organic Essentials</button>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card reveal">
+            <div class="product-image">
+                <div class="eco-label">Smart Return 100%</div>
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+                {% if loop.index % 8 == 0 %}
+                <span class="product-badge"
+                    style="position: absolute; top: 15px; right: 15px; background: var(--primary); color: white; padding: 4px 10px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; z-index: 2;">New</span>
+                {% endif %}
+            </div>
+            <div class="product-info">
+                <span class="product-cat">{{ product.category }}</span>
+                <h3 class="product-name">{{ product.name }}</h3>
+                <p class="product-price">${{ product.price }}</p>
+                <div class="card-actions"
+                    style="margin-top: 15px; display: grid; grid-template-columns: 1fr; gap: 8px;">
+                    <button class="btn btn-primary add-to-cart-handle" style="padding: 12px; font-size: 0.8rem;"
+                        data-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}"
+                        data-image="{{ product.image }}">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <a href="/product/{{ product.id }}" style="position: absolute; inset: 0; z-index: 1;"></a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

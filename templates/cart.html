@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart | Threadx Sustainable Fashion{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-header {
+        padding: 140px 0 60px;
+        background: #fff;
+    }
+
+    .cart-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 50px;
+        margin-bottom: 100px;
+    }
+
+    .cart-items {
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: var(--shadow-md);
+    }
+
+    .cart-item {
+        display: flex;
+        gap: 30px;
+        padding: 30px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+
+    .cart-item-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #f8f8f8;
+    }
+
+    .cart-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .cart-item-info {
+        flex: 1;
+    }
+
+    .cart-item-name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .cart-item-price {
+        font-weight: 800;
+        color: var(--primary);
+    }
+
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .qty-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 800;
+    }
+
+    .qty-btn:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    .cart-summary {
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: var(--shadow-lg);
+        height: fit-content;
+        position: sticky;
+        top: 120px;
+        border: 1px solid var(--primary-soft);
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .summary-total {
+        font-size: 1.5rem;
+        font-weight: 800;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 1000px) {
+        .cart-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .cart-summary {
+            position: static;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="cart-header">
+    <div class="container reveal">
+        <h1>Your <span class="highlight">Wardrobe</span> Pieces</h1>
+        <p>Review your selection of sustainable excellence.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="cart-grid">
+        <div class="cart-items reveal delay-1" id="cart-items-container">
+            <!-- Items injected by cart.js -->
+            <div style="text-align: center; padding: 40px;">
+                <p>Loading your cart...</p>
+            </div>
+        </div>
+
+        <div class="cart-summary reveal delay-2">
+            <h3>Order Summary</h3>
+            <div class="summary-row" style="margin-top: 30px;">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Eco-Offset (v1)</span>
+                <span style="color: #2ecc71;">Included</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>Calculated at checkout</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <span id="cart-total-display">$0.00</span>
+            </div>
+            <a href="/checkout" class="btn btn-primary"
+                style="width: 100%; margin-top: 30px; text-align: center; display: block;">
+                Secure Checkout
+            </a>
+            <p style="margin-top: 20px; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                <i class="fa-solid fa-lock" style="margin-right: 5px;"></i> SSL Encrypted & Secure
+            </p>
+        </div>
+    </div>
+</div>
+});
+
+const target = document.getElementById('cart-total-display');
+if (target) {
+observer.observe(target, { characterData: true, childList: true, subtree: true });
+// Initial set
+document.getElementById('cart-total-final').innerText = target.innerText;
+}
+});
+</script>
+{% endblock %}

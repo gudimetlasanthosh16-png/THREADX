@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Threadx | Sustainable Clothing{% endblock %}</title>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome (Optional but good for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">Threadx</a>
+            <ul class="nav-links">
+                <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+                <li><a href="/shop" class="{% if request.path == '/shop' %}active{% endif %}">Shop</a></li>
+                <li><a href="/login" class="{% if request.path == '/login' %}active{% endif %}">Login</a></li>
+                <li><a href="/register" class="{% if request.path == '/register' %}active{% endif %}">Register</a></li>
+                <li class="cart-icon">
+                    <a href="/cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cart-count-display" class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col reveal">
+                <h4>Threadx</h4>
+                <p>Sustainable, ethical, and circular clothing for a better future.</p>
+            </div>
+            <div class="footer-col reveal" style="animation-delay: 0.1s">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="/shop">All Products</a></li>
+                    <li><a href="/shop">Featured</a></li>
+                    <li><a href="/shop">Eco-Friendly</a></li>
+                </ul>
+            </div>
+            <div class="footer-col reveal" style="animation-delay: 0.2s">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Details</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col reveal" style="animation-delay: 0.3s">
+                <h4>Newsletter</h4>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email">
+                    <button class="btn btn-primary" style="margin-top: 10px; width: 100%;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="container"
+            style="text-align: center; border-top: var(--border); margin-top: 40px; padding-top: 20px;">
+            <p>&copy; 2026 Threadx Sustainability. All rights reserved.</p>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <div id="toast">Product added to cart!</div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

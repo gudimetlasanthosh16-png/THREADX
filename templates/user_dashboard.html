@@ -1,0 +1,425 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Threadx Sustainability Partner{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-hero {
+        padding: 160px 0 80px;
+        background: var(--bg-main);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .dashboard-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 900;
+        letter-spacing: -2px;
+        color: var(--secondary);
+    }
+
+    .quotation-card {
+        padding: 40px;
+        background: var(--bg-alt);
+        border-left: 5px solid var(--primary);
+        margin: 40px 0;
+        border-radius: 0 30px 30px 0;
+        font-style: italic;
+    }
+
+    .quotation-card p {
+        font-size: 1.4rem;
+        color: var(--secondary);
+        font-family: 'Playfair Display', serif;
+        line-height: 1.4;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 50px;
+        margin-top: 60px;
+        margin-bottom: 100px;
+    }
+
+    /* Re-using luxury styles */
+    .dashboard-section h3 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 800;
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+    }
+
+    .sidebar {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 30px;
+        box-shadow: var(--shadow-md);
+        height: fit-content;
+        position: sticky;
+        top: 120px;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        gap: 10px;
+    }
+
+    .sidebar-nav a {
+        padding: 14px 20px;
+        border-radius: 15px;
+        font-weight: 600;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: var(--transition);
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+        background: var(--primary-soft);
+        color: var(--primary);
+    }
+
+    .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 35px;
+        border-radius: 30px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid #f9f9f9;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .stat-card i {
+        font-size: 2.5rem;
+        color: var(--primary-soft);
+        position: absolute;
+        bottom: -10px;
+        right: -10px;
+    }
+
+    .stat-value {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-top: 10px;
+    }
+
+    .dashboard-section {
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 40px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 15px;
+    }
+
+    th {
+        text-align: left;
+        padding: 0 20px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    td {
+        padding: 20px;
+        background: #fdfdfd;
+        border-top: 1px solid #f5f5f5;
+        border-bottom: 1px solid #f5f5f5;
+    }
+
+    td:first-child {
+        border-left: 1px solid #f5f5f5;
+        border-radius: 15px 0 0 15px;
+    }
+
+    td:last-child {
+        border-right: 1px solid #f5f5f5;
+        border-radius: 0 15px 15px 0;
+    }
+
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    @media (max-width: 1100px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+            display: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-hero">
+    <div class="container reveal">
+        <span
+            style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; color: var(--primary); font-weight: 700;">Threadx
+            Sustainability Partner</span>
+        <h1 style="margin-top: 10px;">The Future of <br><span class="highlight">Conscious Luxury.</span></h1>
+        <p style="max-width: 600px; margin-top: 20px;">Advancing sustainable development for clothing through circular
+            innovation. <br>Your journey with Threadx continues here.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="dashboard-grid">
+        <aside class="sidebar reveal">
+            <div class="sidebar-nav">
+                <a href="javascript:void(0)" class="tab-link active" onclick="switchTab('overview')">
+                    <i class="fa-solid fa-gauge-high"></i> Overview
+                </a>
+                <a href="javascript:void(0)" class="tab-link" onclick="switchTab('orders')">
+                    <i class="fa-solid fa-box"></i> Order History
+                </a>
+                <a href="javascript:void(0)" class="tab-link" onclick="switchTab('returns')">
+                    <i class="fa-solid fa-recycle"></i> Smart Returns
+                </a>
+                <a href="javascript:void(0)" class="tab-link" onclick="switchTab('wallet')">
+                    <i class="fa-solid fa-coins"></i> Wallet & Rewards
+                </a>
+                <a href="javascript:void(0)" class="tab-link" onclick="switchTab('map')">
+                    <i class="fa-solid fa-leaf"></i> Sustainability Map
+                </a>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 10px 0;">
+                <a href="/login" style="color: #e74c3c;"><i class="fa-solid fa-power-off"></i> Secure Logout</a>
+            </div>
+        </aside>
+
+        <div class="dashboard-main">
+            <!-- Overview Tab -->
+            <div class="quotation-card reveal delay-1">
+                <p>"The greatest threat to our planet is the belief that someone else will save it. With Threadx, you
+                    are the one making the difference."</p>
+                <footer
+                    style="margin-top: 15px; font-weight: 700; color: var(--primary); padding: 0; background: none; border: none;">
+                    — Sustainable Fashion Collective</footer>
+            </div>
+
+            <div class="stat-row reveal delay-2">
+                <div class="stat-card">
+                    <p class="text-muted">Thread Tokens</p>
+                    <p class="stat-value">2,480</p>
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+                <div class="stat-card">
+                    <p class="text-muted">CO2 Compensated</p>
+                    <p class="stat-value">14.2kg</p>
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+                <div class="stat-card">
+                    <p class="text-muted">Water Saved</p>
+                    <p class="stat-value">850L</p>
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+            </div>
+
+            <div class="dashboard-section reveal delay-3">
+                <h3>Recent Circular Movements</h3>
+                <div style="overflow-x: auto; margin-top: 20px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Items</th>
+                                <th>Eco-Grade</th>
+                                <th>Status</th>
+                                <th>Impact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#TX-40292</td>
+                                <td>Urban Wool Sweater</td>
+                                <td><span style="color: #2ecc71; font-weight: 700;">Grade A</span></td>
+                                <td><span class="status-badge"
+                                        style="background: rgba(29,185,84,0.1); color: var(--primary);">In
+                                        Transit</span></td>
+                                <td>+50 Tokens</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;" class="reveal">
+                <div class="dashboard-section" style="background: var(--secondary); color: white;">
+                    <h3 style="color: white;">Smart Return Pending</h3>
+                    <p style="margin: 15px 0; color: rgba(255,255,255,0.7);">Our <strong>Smart Return System</strong>
+                        ensures 100% garment circularity. Return your 'Urban Wool Sweater' to earn 250 premium tokens.
+                    </p>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="switchTab('returns')">Initiate Smart
+                        Return</button>
+                </div>
+                <div class="dashboard-section" style="border: 2px solid var(--primary-soft);">
+                    <h3>Sustainability Progress</h3>
+                    <p style="margin: 15px 0;">You've saved the equivalent of 12 fully grown oak trees this year.</p>
+                    <div
+                        style="height: 12px; background: #eee; border-radius: 100px; overflow: hidden; margin-top: 20px;">
+                        <div
+                            style="width: 75%; height: 100%; background: var(--primary-gradient); border-radius: 100px;">
+                        </div>
+                    </div>
+                    <p style="font-size: 0.8rem; margin-top: 10px; font-weight: 600;">75% of your Annual Impact Goal</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders-tab" class="dashboard-tab" style="display: none;">
+            <div class="dashboard-section">
+                <h3>Full Order History</h3>
+                <div style="margin-top: 25px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>ID</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Feb 20, 2026</td>
+                                <td>#TX-40292</td>
+                                <td>Urban Wool Sweater</td>
+                                <td>$85.00</td>
+                                <td><button class="btn btn-outline"
+                                        style="padding: 8px 15px; font-size: 0.8rem;">Track</button></td>
+                            </tr>
+                            <tr>
+                                <td>Jan 12, 2026</td>
+                                <td>#TX-39851</td>
+                                <td>The Classic T-shirt x 2</td>
+                                <td>$44.00</td>
+                                <td><button class="btn btn-outline"
+                                        style="padding: 8px 15px; font-size: 0.8rem;">Invoice</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Returns Tab -->
+        <div id="returns-tab" class="dashboard-tab" style="display: none;">
+            <div class="dashboard-section">
+                <h3>Smart Return Program</h3>
+                <p class="text-muted" style="margin-bottom: 30px;">Ship back your used Threadx items to receive
+                    reward tokens and ensure 100% recycling.</p>
+
+                <div style="padding: 30px; border: 2px dashed #eee; border-radius: 20px; text-align: center;">
+                    <i class="fa-solid fa-box-open" style="font-size: 3rem; color: #ddd; margin-bottom: 20px;"></i>
+                    <h4>Eligible: Urban Wool Sweater</h4>
+                    <p style="margin: 10px 0 20px;">Delivered 12 months ago. Time for a new life cycle?</p>
+                    <button class="btn btn-primary">Generate Return Label</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wallet Tab -->
+        <div id="wallet-tab" class="dashboard-tab" style="display: none;">
+            <div class="dashboard-section">
+                <h3>Thread Wallet</h3>
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin: 30px 0; padding: 30px; background: #fcfcfc; border-radius: 20px;">
+                    <div>
+                        <p class="text-muted">Available Balance</p>
+                        <h2 style="font-size: 2.5rem;">2,480 <span
+                                style="font-size: 1rem; color: var(--primary);">TT</span></h2>
+                    </div>
+                    <button class="btn btn-primary">Redeem for Discount</button>
+                </div>
+                <h4>Recent Rewards</h4>
+                <div style="margin-top: 20px;">
+                    <p
+                        style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                        <span>Eco-Purchase #TX-40292</span>
+                        <span style="color: var(--primary); font-weight: 700;">+50 TT</span>
+                    </p>
+                    <p
+                        style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                        <span>Circular Life Extension Program</span>
+                        <span style="color: var(--primary); font-weight: 700;">+200 TT</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Tab -->
+        <div id="map-tab" class="dashboard-tab" style="display: none;">
+            <div class="dashboard-section">
+                <h3>Sustainability Map</h3>
+                <p class="text-muted">Trace the origin of your garments across our network of ethical farms and
+                    factories.</p>
+                <div
+                    style="height: 400px; background: #f0f0f0; border-radius: 20px; margin-top: 30px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80"
+                        style="width: 100%; height: 100%; object-fit: cover; opacity: 0.3;">
+                    <div style="position: absolute; text-align: center;">
+                        <i class="fa-solid fa-location-dot" style="font-size: 2rem; color: var(--primary);"></i>
+                        <p style="font-weight: 800; margin-top: 10px;">Interconnected Hubs</p>
+                        <p style="font-size: 0.8rem;">Live Traceability Coming Soon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+    function switchTab(tabName) {
+        // Hide all tabs
+        document.querySelectorAll('.dashboard-tab').forEach(tab => {
+            tab.style.display = 'none';
+        });
+
+        // Show selected tab
+        document.getElementById(tabName + '-tab').style.display = 'block';
+
+        // Update nav active state
+        document.querySelectorAll('.tab-link').forEach(link => {
+            link.classList.remove('active');
+        });
+
+        const activeLink = Array.from(document.querySelectorAll('.tab-link')).find(l => l.innerText.toLowerCase().includes(tabName));
+        if (activeLink) activeLink.classList.add('active');
+
+        // Trigger reveal animations if any
+        window.scrollTo(window.scrollX, window.scrollY + 1);
+    }
+</script>
+</div>
+</div>
+{% endblock %}

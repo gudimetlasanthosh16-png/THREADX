@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block title %}Provider Dashboard | Threadx{% endblock %}
+
+{% block extra_css %}
+<style>
+    .provider-container {
+        padding: 120px 0 60px;
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        gap: 40px;
+    }
+
+    .provider-section {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+    }
+
+    .form-group label {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+    }
+
+    .provider-main {
+        display: grid;
+        gap: 30px;
+    }
+
+    .p-product-card {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border: 1px solid #f0f0f0;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        gap: 20px;
+    }
+
+    .p-product-img {
+        width: 60px;
+        height: 60px;
+        background: #f9f9f9;
+        border-radius: 4px;
+        object-fit: cover;
+    }
+
+    .p-product-info {
+        flex: 1;
+    }
+
+    .p-product-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .action-badge {
+        font-size: 0.75rem;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-weight: 700;
+        pointer-events: none;
+    }
+
+    .action-badge-stock {
+        background: rgba(29, 185, 84, 0.1);
+        color: var(--primary);
+    }
+
+    .action-badge-out {
+        background: rgba(231, 76, 60, 0.1);
+        color: #e74c3c;
+    }
+
+    @media (max-width: 960px) {
+        .provider-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container reveal">
+    <header style="padding: 120px 0 20px;">
+        <h1>Clothes Provider Dashboard</h1>
+        <p style="color: var(--text-secondary);">Manage your sustainable product catalog and stock.</p>
+    </header>
+
+    <div class="provider-container">
+        <!-- Add Product Form -->
+        <aside class="provider-section">
+            <h3>Upload New Product</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 25px;">Provide accurate details
+                to reach eco-conscious customers.</p>
+
+            <form id="upload-form">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" placeholder="e.g. Eco Cotton Tote" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select>
+                        <option value="clothing">Clothing</option>
+                        <option value="knits">Knits</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="eco-friendly">Eco-Friendly Items</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price ($)</label>
+                    <input type="number" step="0.01" placeholder="29.99" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" placeholder="50" required>
+                </div>
+                <div class="form-group">
+                    <label>Product Image Link</label>
+                    <input type="url" placeholder="https://example.com/image.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label>Sustainability Description</label>
+                    <textarea rows="3" placeholder="Explain the ethical aspects..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">Publish
+                    Product</button>
+            </form>
+        </aside>
+
+        <!-- Manage Section -->
+        <main class="provider-main">
+            <div class="provider-section">
+                <h3>Manage Products</h3>
+                <div style="margin-top: 20px;">
+                    <div class="p-product-card">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=2080&auto=format&fit=crop"
+                            class="p-product-img">
+                        <div class="p-product-info">
+                            <h4 style="font-size: 1rem;">The Classic T-shirt</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary);">$29.99</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="action-badge action-badge-stock">In Stock: 42</span>
+                            <div class="p-product-actions" style="margin-top: 10px;">
+                                <button
+                                    style="background: none; border: none; color: var(--primary); font-size: 0.9rem; font-weight: 700;">Edit</button>
+                                <button
+                                    style="background: none; border: none; color: #e74c3c; font-size: 0.9rem; font-weight: 700;">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-product-card">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=2010&auto=format&fit=crop"
+                            class="p-product-img">
+                        <div class="p-product-info">
+                            <h4 style="font-size: 1rem;">Organic Wool Sweater</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary);">$59.99</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="action-badge action-badge-stock">In Stock: 5</span>
+                            <div class="p-product-actions" style="margin-top: 10px;">
+                                <button
+                                    style="background: none; border: none; color: var(--primary); font-size: 0.9rem; font-weight: 700;">Edit</button>
+                                <button
+                                    style="background: none; border: none; color: #e74c3c; font-size: 0.9rem; font-weight: 700;">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-product-card">
+                        <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=2070&auto=format&fit=crop"
+                            class="p-product-img">
+                        <div class="p-product-info">
+                            <h4 style="font-size: 1rem;">Hemp Utility Shorts</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary);">$45.00</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="action-badge action-badge-out">Out of Stock</span>
+                            <div class="p-product-actions" style="margin-top: 10px;">
+                                <button
+                                    style="background: none; border: none; color: var(--primary); font-size: 0.9rem; font-weight: 700;">Edit</button>
+                                <button
+                                    style="background: none; border: none; color: #e74c3c; font-size: 0.9rem; font-weight: 700;">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="provider-section">
+                <h3>Product Orders</h3>
+                <div
+                    style="margin-top: 20px; font-size: 0.9rem; color: var(--text-secondary); text-align: center; padding: 40px;">
+                    <i class="fa-solid fa-receipt" style="font-size: 2rem; margin-bottom: 15px; display: block;"></i>
+                    No new orders for your products yet. Keep your stock updated!
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('upload-form');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Product submission simulated. In a real app, this would send data to the backend.');
+            form.reset();
+        });
+    }
+</script>
+{% endblock %}

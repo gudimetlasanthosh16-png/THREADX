@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | Threadx{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card reveal" id="login-card">
+        <!-- Local Doors -->
+        <div class="card-door-container" id="door-overlay">
+            <div class="card-door-panel card-door-left">
+                <span class="card-door-text">Threadx</span>
+            </div>
+            <div class="card-door-panel card-door-right">
+                <span class="card-door-text">Threadx</span>
+            </div>
+            <div class="unlock-hint">Tap to Unlock</div>
+        </div>
+
+        <div class="login-header" style="margin-bottom: 40px; text-align: center;">
+            <p
+                style="text-transform: uppercase; letter-spacing: 3px; font-weight: 700; color: var(--primary); font-size: 0.8rem; margin-bottom: 10px;">
+                Membership</p>
+            <h2>Enter the Evolution.</h2>
+            <p style="color: var(--text-muted);">Access your sustainable fashion dashboard.</p>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email">Institutional ID / Email</label>
+                <input type="email" id="email" placeholder="partner@threadx.com" required>
+            </div>
+
+            <div class="form-group">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <label style="margin-bottom: 0;">Security Key</label>
+                    <a href="#" style="font-size: 0.8rem; color: var(--text-muted); text-decoration: underline;">Forgot
+                        Key?</a>
+                </div>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 20px;">
+                <input type="checkbox" id="remember" style="width: auto;">
+                <label for="remember" style="margin-bottom: 0; font-size: 0.85rem; color: var(--text-muted);">Stay
+                    connected for 30 days</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary"
+                style="width: 100%; padding: 20px; margin-top: 30px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;">Authorize
+                Access</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 40px; font-size: 0.9rem; color: var(--text-muted);">
+            New Path? <a href="/register"
+                style="color: var(--secondary); font-weight: 800; border-bottom: 2px solid var(--primary);">Initialize
+                Account</a>
+        </p>
+
+        <div
+            style="margin-top: 50px; border-top: 1px solid var(--border); padding-top: 30px; display: grid; gap: 15px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <a href="/admin_dashboard" class="btn btn-outline"
+                    style="padding: 12px; font-size: 0.75rem; text-align: center; border-color: var(--border); color: var(--text-muted);">Nexus
+                    Panel</a>
+                <a href="/provider_dashboard" class="btn btn-outline"
+                    style="padding: 12px; font-size: 0.75rem; text-align: center; border-color: var(--border); color: var(--text-muted);">Hub
+                    Access</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const doorOverlay = document.getElementById('door-overlay');
+        const loginCard = document.getElementById('login-card');
+
+        // Open doors ONLY when user taps/clicks the login box
+        loginCard.addEventListener('click', () => {
+            doorOverlay.classList.add('active');
+        });
+
+        const loginForm = document.getElementById('login-form');
+        if (loginForm) {
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Simulated Auth Sequence
+                window.location.href = '/user_dashboard';
+            });
+        }
+    });
+</script>
+{% endblock %}
